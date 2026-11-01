@@ -8,6 +8,7 @@ Play Peglin fast without orbs clipping through pegs.
 - **Speeds: 1x, 2x, 3x, 5x and 6x.** The game's 1.5x is replaced by 5x and 6x, in **Options > Speedup Amount** and on the speedup key.
 - **Cycle speeds with one key.** Each press of the speedup key (or a click on the speed button) moves to the next speed: 1x → 2x → 3x → 5x → 6x → back to 1x. From 1x the cycle always starts at 2x, whatever is set in Options. The speed you land on is saved as your Speedup Amount, just like picking it in the options menu. This works when **Speedup Controls** is set to toggle; in hold mode the key works as normal. Cutscenes that turn speedup off, like the Act 4 boss's, still put you back at your speed afterwards.
 - **Why stop at 6x?** Peglin limits how much game time one frame can cover (0.1 seconds). At 60 fps that works out to 6x, so a 7x or 10x option would still play at 6x.
+- **If 6x slows your FPS down on certain maps,** play at a lower speed. Below 60 fps, 6x can't reach full speed anyway, so a lower speed plays just as fast and smoother.
 - **Runs start at your speed.** Starting a new run or continuing one keeps you sped up if you were sped up when you left, even after restarting the game. Peglin means to do this, but a bug makes every run start at 1x.
 - **No more speed warning** in the options menu while the fix is on.
 
