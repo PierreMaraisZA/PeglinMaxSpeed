@@ -1,0 +1,9 @@
+{
+  "name": "PeglinSpeedFix",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/PierreMaraisZA/PeglinSpeedFix",
+  "description": "Fixes the physics collision bugs at 3x speed and offers 1x, 2x, 3x, 5x and 6x speeds, cycled with one key.",
+  "dependencies": [
+    "BepInEx-BepInExPack_Peglin-5.4.2100"
+  ]
+}
