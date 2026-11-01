@@ -3,17 +3,17 @@ using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
-using PeglinSpeedFix.Core;
+using PeglinMaxSpeed.Core;
 using UnityEngine;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     [BepInPlugin(Guid, Name, Version)]
     public class Plugin : BaseUnityPlugin
     {
-        // BepInEx names the config file after the GUID, so this gives BepInEx/config/PeglinSpeedFix.cfg.
-        public const string Guid = "PeglinSpeedFix";
-        public const string Name = "PeglinSpeedFix";
+        // BepInEx names the config file after the GUID, so this gives BepInEx/config/PeglinMaxSpeed.cfg.
+        public const string Guid = "PeglinMaxSpeed";
+        public const string Name = "PeglinMaxSpeed";
         public const string Version = "1.0.0";
 
         /// <summary>The Peglin version this mod was built and tested against (Unity's Application.version).</summary>

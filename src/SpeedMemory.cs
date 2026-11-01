@@ -2,7 +2,7 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     // Peglin means to start a run sped up if you were sped up when you left the last one: TimescaleManager keeps
     // _spedUpPrevRun and checks it when the PostMainMenu scene loads (new run or Continue). But loading the main menu
@@ -13,7 +13,7 @@ namespace PeglinSpeedFix
     internal static class SpeedMemory
     {
         // Saved alongside the game's own settings in PlayerPrefs.
-        internal const string SpedUpKey = "PeglinSpeedFix.SpedUp";
+        internal const string SpedUpKey = "PeglinMaxSpeed.SpedUp";
 
         // The game's scene for leaving the main menu into a run (PeglinSceneLoader.POST_MAIN_MENU_SCENE).
         internal const string RunStartScene = "PostMainMenu";

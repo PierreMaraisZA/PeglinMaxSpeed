@@ -1,7 +1,7 @@
 using System;
 using HarmonyLib;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     /// <summary>
     /// Looks up the game's private fields and methods without throwing. A game update can rename them; failing in a

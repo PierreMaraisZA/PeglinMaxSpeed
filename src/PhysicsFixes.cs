@@ -2,7 +2,7 @@ using System.Collections;
 using HarmonyLib;
 using UnityEngine;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     // Why the game warns about collision bugs at 3x speed:
     //

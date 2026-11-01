@@ -1,4 +1,4 @@
-namespace PeglinSpeedFix.Core
+namespace PeglinMaxSpeed.Core
 {
     /// <summary>Whether a run starts sped up. Pure C# (no Unity/BepInEx) so it can be unit tested.</summary>
     public static class RunStart

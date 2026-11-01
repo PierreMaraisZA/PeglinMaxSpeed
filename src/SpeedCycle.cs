@@ -1,10 +1,10 @@
 using HarmonyLib;
-using PeglinSpeedFix.Core;
+using PeglinMaxSpeed.Core;
 using PeglinUI;
 using Rewired;
 using UnityEngine;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     /// <summary>
     /// Makes the speedup key (and the speed button on screen) step through every speed instead of switching between

@@ -1,4 +1,4 @@
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     /// <summary>
     /// Informational logging that can be switched off in the config. Warnings and errors always go to the

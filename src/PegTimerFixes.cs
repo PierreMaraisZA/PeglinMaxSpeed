@@ -7,10 +7,10 @@ using System.Reflection.Emit;
 using Battle.PegBehaviour;
 using DG.Tweening;
 using HarmonyLib;
-using PeglinSpeedFix.Core;
+using PeglinMaxSpeed.Core;
 using UnityEngine;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     // Timed peg behaviours that change what an orb can hit. The game times them in frames (Update, WaitForSeconds,
     // "wait a frame"), so at 6x each can land up to five physics steps late, and the orb's path changes with speed.

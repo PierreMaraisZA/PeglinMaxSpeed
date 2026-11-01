@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Builds the Release DLL and the Thunderstore package (dist\PierreMarais-PeglinSpeedFix-<version>.zip).
+    Builds the Release DLL and the Thunderstore package (dist\PierreMarais-PeglinMaxSpeed-<version>.zip).
 
 .DESCRIPTION
-    1. Checks the versions in src\Plugin.cs and PeglinSpeedFix.csproj match thunderstore\manifest.json, and that
+    1. Checks the versions in src\Plugin.cs and PeglinMaxSpeed.csproj match thunderstore\manifest.json, and that
        CHANGELOG.md has a section for that version.
     2. Runs the unit tests.
     3. Builds Release (this also copies the DLL into the game's BepInEx\plugins folder).
@@ -30,9 +30,9 @@ $pluginVersion = (Select-String -Path (Join-Path $root 'src\Plugin.cs') -Pattern
 if ($pluginVersion -ne $version) {
     throw "Version mismatch: src\Plugin.cs says $pluginVersion but thunderstore\manifest.json says $version."
 }
-$projectVersion = ([xml](Get-Content (Join-Path $root 'PeglinSpeedFix.csproj') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+$projectVersion = ([xml](Get-Content (Join-Path $root 'PeglinMaxSpeed.csproj') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 if ($projectVersion -ne $version) {
-    throw "Version mismatch: PeglinSpeedFix.csproj says $projectVersion but thunderstore\manifest.json says $version."
+    throw "Version mismatch: PeglinMaxSpeed.csproj says $projectVersion but thunderstore\manifest.json says $version."
 }
 if (-not (Select-String -Path (Join-Path $root 'CHANGELOG.md') -Pattern "^## $([regex]::Escape($version))\s*$" -Quiet)) {
     throw "CHANGELOG.md has no '## $version' section."
@@ -40,15 +40,15 @@ if (-not (Select-String -Path (Join-Path $root 'CHANGELOG.md') -Pattern "^## $([
 Write-Host "Packing $($manifest.name) $version" -ForegroundColor Cyan
 
 # 2. Tests.
-dotnet test (Join-Path $root 'tests\PeglinSpeedFix.Tests.csproj') -nologo --verbosity quiet
+dotnet test (Join-Path $root 'tests\PeglinMaxSpeed.Tests.csproj') -nologo --verbosity quiet
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed; not packing.' }
 
 # 3. Release build.
-$buildArgs = @((Join-Path $root 'PeglinSpeedFix.csproj'), '-c', 'Release', '-nologo', '--verbosity', 'quiet')
+$buildArgs = @((Join-Path $root 'PeglinMaxSpeed.csproj'), '-c', 'Release', '-nologo', '--verbosity', 'quiet')
 if ($GamePath) { $buildArgs += "-p:GamePath=$GamePath" }
 dotnet build @buildArgs
 if ($LASTEXITCODE -ne 0) { throw 'Release build failed.' }
-$dll = Join-Path $root 'bin\Release\net472\PeglinSpeedFix.dll'
+$dll = Join-Path $root 'bin\Release\net472\PeglinMaxSpeed.dll'
 
 
 # 4. Stage and zip. Files must sit at the top level of the zip, not inside a folder.

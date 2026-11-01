@@ -1,7 +1,7 @@
-using PeglinSpeedFix.Core;
+using PeglinMaxSpeed.Core;
 using Xunit;
 
-namespace PeglinSpeedFix.Tests
+namespace PeglinMaxSpeed.Tests
 {
     public class PhysicsTimingTests
     {

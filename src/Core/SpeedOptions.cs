@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace PeglinSpeedFix.Core
+namespace PeglinMaxSpeed.Core
 {
     /// <summary>
     /// Builds the list of game speeds shown in the options menu and cycled by the speedup key. Pure C# (no Unity/BepInEx) so it can be unit tested.

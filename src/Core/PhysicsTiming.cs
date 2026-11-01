@@ -1,6 +1,6 @@
 using System;
 
-namespace PeglinSpeedFix.Core
+namespace PeglinMaxSpeed.Core
 {
     /// <summary>Converts game-time waits into physics steps. Pure C# (no Unity/BepInEx) so it can be unit tested.</summary>
     public static class PhysicsTiming

@@ -1,4 +1,4 @@
-# PeglinSpeedFix
+# PeglinMaxSpeed
 
 Play Peglin fast without orbs clipping through pegs.
 
@@ -30,16 +30,16 @@ The mod runs all of these on every physics step instead, so an orb follows the s
 
 ## Installation
 
-**With a mod manager (recommended):** install PeglinSpeedFix from Thunderstore with r2modman or the Thunderstore Mod Manager. BepInEx is installed for you.
+**With a mod manager (recommended):** install PeglinMaxSpeed from Thunderstore with r2modman or the Thunderstore Mod Manager. BepInEx is installed for you.
 
 **Manually:**
 1. Install [BepInExPack_Peglin](https://thunderstore.io/c/peglin/p/BepInEx/BepInExPack_Peglin/).
-2. Put `PeglinSpeedFix.dll` in `Peglin/BepInEx/plugins/`.
+2. Put `PeglinMaxSpeed.dll` in `Peglin/BepInEx/plugins/`.
 3. Start the game once to create the config file.
 
 ## Settings
 
-Change these in `BepInEx/config/PeglinSpeedFix.cfg` (start the game once to create it). Restart the game after changing them.
+Change these in `BepInEx/config/PeglinMaxSpeed.cfg` (start the game once to create it). Restart the game after changing them.
 
 | Setting | Default | What it does |
 |---|---|---|

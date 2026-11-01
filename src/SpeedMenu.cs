@@ -1,11 +1,11 @@
 using System.Linq;
 using HarmonyLib;
 using I2.Loc;
-using PeglinSpeedFix.Core;
+using PeglinMaxSpeed.Core;
 using PeglinUI.SettingsMenu;
 using PeglinUI.SettingsMenu.Options;
 
-namespace PeglinSpeedFix
+namespace PeglinMaxSpeed
 {
     /// <summary>
     /// Sets the "Speedup Amount" option in the options menu to the configured speeds. Runs before the menu shows the

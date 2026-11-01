@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PeglinSpeedFix", "PeglinSpeedFix.csproj", "{5C1E2A40-7B3D-4F0E-9A61-2D8B7E3F4A10}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PeglinMaxSpeed", "PeglinMaxSpeed.csproj", "{5C1E2A40-7B3D-4F0E-9A61-2D8B7E3F4A10}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PeglinSpeedFix.Tests", "tests\PeglinSpeedFix.Tests.csproj", "{8E4F6B21-3C9A-4D57-B0E2-6A1F9C2D7B84}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PeglinMaxSpeed.Tests", "tests\PeglinMaxSpeed.Tests.csproj", "{8E4F6B21-3C9A-4D57-B0E2-6A1F9C2D7B84}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

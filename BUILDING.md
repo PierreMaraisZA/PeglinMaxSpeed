@@ -1,4 +1,4 @@
-# Building PeglinSpeedFix
+# Building PeglinMaxSpeed
 
 ## Requirements
 
@@ -13,15 +13,15 @@ to the build commands (or `-GamePath` to `pack.ps1`).
 ## Build
 
 ```
-dotnet build PeglinSpeedFix.csproj -c Release
+dotnet build PeglinMaxSpeed.csproj -c Release
 ```
 
-The build copies the DLL into the game's `BepInEx\plugins\PeglinSpeedFix\` folder. Restart Peglin after building.
+The build copies the DLL into the game's `BepInEx\plugins\PeglinMaxSpeed\` folder. Restart Peglin after building.
 
 ## Tests
 
 ```
-dotnet test tests/PeglinSpeedFix.Tests.csproj
+dotnet test tests/PeglinMaxSpeed.Tests.csproj
 ```
 
 The speed list rules (parsing `Speeds`, choosing the menu options, labels, cycling) and wait-to-step conversion live in `src/Core` with no Unity
@@ -33,7 +33,7 @@ references, so they can be tested without the game. GitHub Actions runs them on 
 The game-side code can only be checked by playing. Run the physics checks at **1x, 3x and 6x**, with
 `FixPhysics = true` and then `false`: seeing the bug with the fix off proves the check can catch it.
 
-1. **Startup log** (`BepInEx/LogOutput.log`): `PeglinSpeedFix 1.0.0 loaded (17 patches applied).` with no "Couldn't apply", "Skipped", "wasn't
+1. **Startup log** (`BepInEx/LogOutput.log`): `PeglinMaxSpeed 1.0.0 loaded (17 patches applied).` with no "Couldn't apply", "Skipped", "wasn't
    found", "No timed wait found" or "No frame wait found" warnings. A failed patch only shows up here.
 2. **Aiming line:** with a ghost orb, fire the same shot at each speed. The orb follows the aiming line at all speeds
    (fix on); at 6x with the fix off it drifts from the line.
@@ -75,12 +75,12 @@ The game-side code can only be checked by playing. Run the physics checks at **1
 
 ## Releasing a new version
 
-1. Bump the version in `src/Plugin.cs` (`Version`), `PeglinSpeedFix.csproj` (`<Version>`) and
+1. Bump the version in `src/Plugin.cs` (`Version`), `PeglinMaxSpeed.csproj` (`<Version>`) and
    `thunderstore/manifest.json` (`version_number`).
 2. Add the changes to `CHANGELOG.md` under a `## <version>` heading (`pack.ps1` checks for it).
 3. If the mod was updated for a new Peglin version, update `SupportedGameVersion` in `src/Plugin.cs`.
 4. Run `powershell -ExecutionPolicy Bypass -File pack.ps1`. It checks the versions and changelog match, runs the tests, builds
-   Release, and writes `dist/PierreMarais-PeglinSpeedFix-<version>.zip`.
+   Release, and writes `dist/PierreMarais-PeglinMaxSpeed-<version>.zip`.
 5. Commit, tag `v<version>`, push, and create a GitHub release with the zip:
-   `gh release create v<version> dist/PierreMarais-PeglinSpeedFix-<version>.zip --notes "..."`.
+   `gh release create v<version> dist/PierreMarais-PeglinMaxSpeed-<version>.zip --notes "..."`.
 6. Upload the same zip to Thunderstore (Peglin community, team `PierreMarais`).
