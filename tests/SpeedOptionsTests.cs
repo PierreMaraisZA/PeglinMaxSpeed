@@ -17,7 +17,7 @@ namespace PeglinMaxSpeed.Tests
         [InlineData(null)]
         [InlineData("fast,,x")]
         [InlineData("1,0.5,-3")]   // 1x or slower isn't a speedup
-        [InlineData("7,10")]        // above the 6x cap
+        [InlineData("16,20")]       // above the 15x cap
         public void Parse_SkipsUnusableEntries(string csv)
         {
             Assert.Empty(SpeedOptions.Parse(csv));
@@ -26,19 +26,49 @@ namespace PeglinMaxSpeed.Tests
         [Fact]
         public void Parse_KeepsTheGoodEntriesWhenSomeAreBad()
         {
-            // "fast" isn't a number and 7 is above the cap; 2 and 5 must survive
-            Assert.Equal(new[] { 2f, 5f }, SpeedOptions.Parse("2,fast,7,5"));
+            // "fast" isn't a number and 20 is above the cap; 2 and 5 must survive
+            Assert.Equal(new[] { 2f, 5f }, SpeedOptions.Parse("2,fast,20,5"));
         }
 
         [Fact]
         public void Parse_AllowsTheCapItself()
         {
-            Assert.Equal(new[] { 6f }, SpeedOptions.Parse("6"));
+            Assert.Equal(new[] { 15f }, SpeedOptions.Parse("15"));
+        }
+
+        [Fact]
+        public void Parse_AllowsTheSpeedsAboveTheGamesOwn()
+        {
+            // 10x and 15x are choices like any other: whether they play at full speed is up to the framerate
+            Assert.Equal(new[] { 6f, 10f, 15f }, SpeedOptions.Parse("15,6,10"));
+        }
+
+        [Fact]
+        public void Parse_AllowsTheGameItselfOnceUsedOneAndAHalf()
+        {
+            // 1.5x is only dropped by the default list; the config may still ask for it
+            Assert.Equal(new[] { 1.5f }, SpeedOptions.Parse("1.5"));
+        }
+
+        [Fact]
+        public void Parse_SkipsEmptyEntriesBetweenCommas()
+        {
+            Assert.Equal(new[] { 2f, 3f }, SpeedOptions.Parse("2,,3"));
+        }
+
+        [Fact]
+        public void Resolve_KeepsTheValidSpeedsAndDoesNotWarnAboutTheRest()
+        {
+            var (chosen, cycle, unusable) = SpeedOptions.Resolve("2,fast");
+
+            Assert.Equal(new[] { 2f }, chosen);
+            Assert.Equal(new[] { 2f }, cycle);
+            Assert.False(unusable);
         }
 
         [Theory]
-        [InlineData("6.01", new float[0])]       // just over the cap
-        [InlineData("1.01", new[] { 1.01f })]    // just over 1x is still a speedup
+        [InlineData("15.01", new float[0])]       // just over the cap
+        [InlineData("1.01", new[] { 1.01f })]     // just over 1x is still a speedup
         public void Parse_EdgesOfTheAllowedRange(string csv, float[] expected)
         {
             Assert.Equal(expected, SpeedOptions.Parse(csv));
@@ -47,10 +77,10 @@ namespace PeglinMaxSpeed.Tests
         [Fact]
         public void Resolve_UsesTheChosenSpeedsForMenuAndCycle()
         {
-            var (chosen, cycle, unusable) = SpeedOptions.Resolve("2,3,5,6");
+            var (chosen, cycle, unusable) = SpeedOptions.Resolve("2,3,5,6,10,15");
 
-            Assert.Equal(new[] { 2f, 3f, 5f, 6f }, chosen);
-            Assert.Equal(new[] { 2f, 3f, 5f, 6f }, cycle);
+            Assert.Equal(new[] { 2f, 3f, 5f, 6f, 10f, 15f }, chosen);
+            Assert.Equal(new[] { 2f, 3f, 5f, 6f, 10f, 15f }, cycle);
             Assert.False(unusable);
         }
 
@@ -70,7 +100,7 @@ namespace PeglinMaxSpeed.Tests
         [Fact]
         public void Resolve_SettingWithNoUsableSpeedsWarnsAndKeepsTheGamesSpeeds()
         {
-            var (chosen, cycle, unusable) = SpeedOptions.Resolve("7,10");
+            var (chosen, cycle, unusable) = SpeedOptions.Resolve("16,20");
 
             Assert.Empty(chosen);
             Assert.Equal(SpeedOptions.GameSpeeds, cycle);
@@ -150,7 +180,7 @@ namespace PeglinMaxSpeed.Tests
         [Fact]
         public void Parse_ReadsTheDefaultSpeeds()
         {
-            Assert.Equal(new[] { 2f, 3f, 5f, 6f }, SpeedOptions.Parse(SpeedOptions.DefaultSpeeds));
+            Assert.Equal(new[] { 2f, 3f, 5f, 6f, 10f, 15f }, SpeedOptions.Parse(SpeedOptions.DefaultSpeeds));
         }
 
         [Fact]
@@ -257,9 +287,38 @@ namespace PeglinMaxSpeed.Tests
         }
 
         [Fact]
+        public void NextInCycle_GoesThroughEveryDefaultSpeedThenBackToNormal()
+        {
+            // The default list, which is what the menu and the speedup key offer out of the box
+            var speeds = SpeedOptions.Parse(SpeedOptions.DefaultSpeeds);
+            bool spedUp = false;
+            float current = speeds[speeds.Count - 1];
+            var seen = new System.Collections.Generic.List<float>();
+
+            for (int press = 0; press < speeds.Count + 1; press++)
+            {
+                float next = SpeedOptions.NextInCycle(speeds, spedUp, current);
+                seen.Add(next);
+                spedUp = next != SpeedOptions.NormalSpeed;
+                if (spedUp)
+                {
+                    current = next;
+                }
+            }
+
+            Assert.Equal(new[] { 2f, 3f, 5f, 6f, 10f, 15f, 1f }, seen);
+        }
+
+        [Fact]
         public void NextInCycle_StartsAtTheSlowestSpeedFromNormal()
         {
             Assert.Equal(2f, SpeedOptions.NextInCycle(AllSpeeds, spedUp: false, currentSpeed: 6f));
+        }
+
+        [Fact]
+        public void NextInCycle_StartsAtTheSlowestSpeedFromNormal_WithTheDefaultSpeeds()
+        {
+            Assert.Equal(2f, SpeedOptions.NextInCycle(SpeedOptions.Parse(SpeedOptions.DefaultSpeeds), spedUp: false, currentSpeed: 15f));
         }
 
         [Fact]

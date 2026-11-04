@@ -12,10 +12,11 @@ namespace PeglinMaxSpeed.Core
     public static class SpeedOptions
     {
         /// <summary>
-        /// Highest speed the config may offer. Peglin lets one frame cover at most 0.1s of game time and Unity drops the
-        /// rest, so at 60 fps (1/60s per frame) nothing runs faster than 6x: a 7x or 10x option would quietly play at 6x.
+        /// Highest speed the config may offer. There is no hard game limit here: what a speed really runs at is set by
+        /// the framerate (see <see cref="SpeedCeiling"/>), so 15x plays at 15x only while frames keep up. This caps the
+        /// menu at a speed a demanding machine can still reach, rather than offering numbers nothing can deliver.
         /// </summary>
-        public const float MaxSpeed = 6f;
+        public const float MaxSpeed = 15f;
 
         /// <summary>
         /// Parses a comma-separated speed list such as "2,3,5,6". Invalid entries, speeds of 1x or less and speeds
@@ -118,8 +119,8 @@ namespace PeglinMaxSpeed.Core
             return newNumber + "x";
         }
 
-        /// <summary>The speeds offered by default: the game's own 2x and 3x (1.5x dropped), then 5x and 6x.</summary>
-        public const string DefaultSpeeds = "2,3,5,6";
+        /// <summary>The speeds offered by default: the game's own 2x and 3x (1.5x dropped), then 5x, 6x, 10x and 15x.</summary>
+        public const string DefaultSpeeds = "2,3,5,6,10,15";
 
         /// <summary>Peglin v2.0.12's own speed options, used when the config chooses no speeds.</summary>
         public static readonly float[] GameSpeeds = { 1.5f, 2f, 3f };

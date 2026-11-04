@@ -73,10 +73,14 @@ namespace PeglinMaxSpeed
 
         private void FixedUpdate()
         {
+            if (!Plugin.FixPhysics.Value || _ghostOrb == null || !_ghostOrb.enabled)
+            {
+                return;
+            }
             // Skip the aiming prediction's test orb: the prediction updates it itself. The game only marks that orb
             // through PachinkoBall.IsDummy, not the ghost component's own flag, so check both.
             bool isDummy = IsDummy(_ghostOrb) || (_orb != null && _orb.IsDummy);
-            if (Plugin.FixPhysics.Value && _ghostOrb != null && _ghostOrb.enabled && !isDummy)
+            if (!isDummy)
             {
                 _ghostOrb.DoUpdate(Physics2D.defaultPhysicsScene);
             }

@@ -8,7 +8,7 @@ namespace PeglinMaxSpeed
 {
     /// <summary>
     /// Makes the speedup key (and the speed button on screen) step through every speed instead of switching between
-    /// normal speed and the one chosen in the options menu: 1x, 2x, 3x, 5x, 6x, then back to 1x.
+    /// normal speed and the one chosen in the options menu: 1x, then every speed offered, then back to 1x.
     /// Only in the game's "toggle" speedup mode; in "hold" mode the key still works as the game intends.
     /// </summary>
     internal static class SpeedCycle

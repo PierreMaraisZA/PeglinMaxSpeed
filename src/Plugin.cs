@@ -14,7 +14,7 @@ namespace PeglinMaxSpeed
         // BepInEx names the config file after the GUID, so this gives BepInEx/config/PeglinMaxSpeed.cfg.
         public const string Guid = "PeglinMaxSpeed";
         public const string Name = "PeglinMaxSpeed";
-        public const string Version = "1.0.0";
+        public const string Version = "1.2.0";
 
         /// <summary>The Peglin version this mod was built and tested against (Unity's Application.version).</summary>
         public const string SupportedGameVersion = "2.0.12";
@@ -56,10 +56,12 @@ namespace PeglinMaxSpeed
                 "Fix the collision bugs the game warns about when sped up to 3x or faster. Has no visible effect at 1x.");
             SpeedsSetting = Config.Bind("General", "Speeds", SpeedOptions.DefaultSpeeds,
                 $"Comma-separated speeds offered in Options > Speedup Amount and by the speedup key, in place of the game's own (1.5, 2, 3). " +
-                $"1x (speedup off) is always available. Up to {SpeedOptions.Format(SpeedOptions.MaxSpeed)}x, the fastest the game can run at 60 fps. " +
-                "Leave empty to keep the game's own speeds.");
+                $"1x (speedup off) is always available. Up to {SpeedOptions.Format(SpeedOptions.MaxSpeed)}x. " +
+                "A speed runs at full speed only while your framerate allows it (about 0.1 x fps: 60 fps reaches 6x, 100 fps 10x, 150 fps 15x); " +
+                "above that the game plays at the speed your framerate allows and logs it. Leave empty to keep the game's own speeds.");
             HideSpeedWarning = Config.Bind("General", "HideSpeedWarning", true,
-                "Hide the game's \"3x speed may cause bugs with physics collisions\" warning in the options menu. Only hidden while FixPhysics is on.");
+                "Replace the game's \"3x speed may cause bugs with physics collisions\" warning, which the fix makes untrue, " +
+                "with the line explaining that speed is limited by the framerate. Only while FixPhysics is on.");
             CycleSpeeds = Config.Bind("General", "CycleSpeeds", true,
                 "Each press of the speedup key (or the speed button) moves to the next speed: 1x, then every speed in the options menu, " +
                 "then back to 1x. Only when Speedup Controls is set to toggle; when it's set to hold, the key works as normal.");
@@ -80,6 +82,9 @@ namespace PeglinMaxSpeed
 
             var (applied, notApplied) = ApplyPatches();
             ModLog.Info($"Physics step {Time.fixedDeltaTime}s, max frame time {Time.maximumDeltaTime}s.");
+            // On the plugin's own object, which BepInEx keeps across scenes. It only reports speeds the framerate can't
+            // reach; the gameplay itself is untouched.
+            gameObject.AddComponent<SpeedCeilingWatch>();
             Log.LogInfo(notApplied == 0
                 ? $"{Name} {Version} loaded ({applied} patches applied)."
                 : $"{Name} {Version} loaded, but {notApplied} of {applied + notApplied} patches weren't applied; see the warnings above.");

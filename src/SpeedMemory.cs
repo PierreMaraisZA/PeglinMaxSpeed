@@ -28,7 +28,9 @@ namespace PeglinMaxSpeed
         private static void Postfix(TimescaleManager __instance, bool value)
         {
             // Only the real manager: the game leaves destroyed duplicates hooked to scene loads (see below).
-            if (Plugin.RememberSpeedup.Value && !SpeedMemory.HandlingSceneLoad && __instance == TimescaleManager.Instance)
+            // Recorded even while RememberSpeedup is off: otherwise turning it back on would restore a stale state from
+            // whenever it was last enabled. Restoring is what the setting switches off, not remembering.
+            if (!SpeedMemory.HandlingSceneLoad && __instance == TimescaleManager.Instance)
             {
                 PlayerPrefs.SetInt(SpeedMemory.SpedUpKey, value ? 1 : 0);
                 // Write it now, like the game's own SaveSettings does, so a crash doesn't lose it.
